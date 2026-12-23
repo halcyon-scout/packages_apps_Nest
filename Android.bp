@@ -39,6 +39,7 @@ java_defaults {
 filegroup {
     name: "launcher-src",
     srcs: [
+        ":halcyon-scout-liquid-src",
         "src/**/*.java",
         "src/**/*.kt",
     ],
