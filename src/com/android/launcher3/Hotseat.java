@@ -112,6 +112,8 @@ public class Hotseat extends CellLayout implements Insettable {
         mQsb = LauncherComponentProvider.get(context).getQsbWidgetFactory().createView(this);
 
         addView(mQsb);
+        org.halcyon.liquid.Liquid.backing(getShortcutsAndWidgets(),
+                org.halcyon.liquid.LiquidPolicy.LAUNCHER, 32);
         mIconsAlphaChannels = new MultiValueAlpha(getShortcutsAndWidgets(),
                 ALPHA_CHANNEL_CHANNELS_COUNT);
         mIconsAlphaChannels.setUpdateVisibility(true);
