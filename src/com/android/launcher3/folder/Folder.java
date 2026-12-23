@@ -272,6 +272,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
     private KeyboardInsetAnimationCallback mKeyboardInsetAnimationCallback;
 
     private final @NonNull GradientDrawable mBackground;
+    private final org.halcyon.liquid.Liquid mLiquid;
     private final BoxSelectionHelper mBoxSelectionHelper;
     private final BlurBackgroundHelper mBlurBackgroundHelper;
 
@@ -301,6 +302,8 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
                 ResourcesCompat.getDrawable(getResources(),
                         R.drawable.round_rect_folder, getContext().getTheme()));
         mBackground.setCallback(this);
+        mLiquid = org.halcyon.liquid.Liquid.bind(this,
+                org.halcyon.liquid.LiquidPolicy.LAUNCHER, 28, null);
         mBoxSelectionHelper = enableWorkspaceSelection()
                 ? new BoxSelectionHelper(mActivityContext, this)
                 : null;
@@ -1911,6 +1914,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
 
             mBlurBackgroundHelper.drawFolderBlur(canvas, mClipPath, this);
             mBackground.draw(canvas);
+            drawLiquid(canvas);
 
             if (!mIsAnimatingClosed) {
                 // If animating open, clip the content to the clip path to keep in bounds.
@@ -1924,9 +1928,17 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         } else {
             mBlurBackgroundHelper.drawFolderBlur(canvas, null, this);
             mBackground.draw(canvas);
+            drawLiquid(canvas);
 
             super.dispatchDraw(canvas);
         }
+    }
+
+    private void drawLiquid(Canvas canvas) {
+        if (!mLiquid.active()) return;
+        android.graphics.Rect bounds = mBackground.getBounds();
+        mLiquid.drawOn(canvas, bounds.left, bounds.top, bounds.right, bounds.bottom,
+                null, mBackground.getCornerRadius(), mBackground.getAlpha());
     }
 
     public FolderPagedView getContent() {
